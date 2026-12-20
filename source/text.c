@@ -145,10 +145,11 @@ const RoomText ROOMS[NROOMS] = {
         "Bob Moog and Don Buchla built synthesizers from modules: oscillators make a tone, filters shape it, amplifiers shape its volume.",
         "Wendy Carlos played Bach on a Moog and the world heard what a synthesizer could do. Suzanne Ciani made a Buchla talk.",
         "Nothing makes a sound until you patch it. Connect oscillator to filter to amplifier.",
-        "Then patch the envelope and sweep the filter while the sequencer runs.",
+        "The sequencer sends two signals: CV says which note, GATE says when. Patch CV to the oscillator and GATE to the envelope, then the envelope to the amplifier.",
+        "Tap an output, then an input, to connect them. Tap a jack again to pull its cable out.",
         NULL
     },
-    { "PATCH VCO > VCF > VCA", "PATCH THE ENVELOPE", "SWEEP THE FILTER" },
+    { "PATCH VCO > VCF > VCA", "PATCH SEQ CV + GATE + ENV", "SWEEP THE FILTER" },
     "A WALL OF KNOBS",
     {
         "Voltage control was the big idea: a voltage could set the pitch, the brightness or the loudness of a sound, so one module could play another. Bob Moog's modular systems on the east coast of America and Don Buchla's in San Francisco took different paths. Morton Subotnick's Silver Apples of the Moon was made on a Buchla. Wendy Carlos's Switched-On Bach made the Moog famous.",

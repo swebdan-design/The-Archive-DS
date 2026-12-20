@@ -14,7 +14,7 @@ static Clock r0_clk;
 void r00_enter(u8 *s)
 {
     S0 *st = (S0 *)s;
-    if (!st->init) { memset(st, 0, sizeof(*st)); st->init = 1; }
+    if (st->init != 2) { memset(st, 0, sizeof(*st)); st->init = 1; }
     gfx_load(BOT, &img_bot_00);
     r0_theremin = -1; r0_hold = 0; r0_feeding = false; r0_step = 0;
     clock_set(&r0_clk, 120);
@@ -104,7 +104,7 @@ static int r1_v = -1, r1_cur, r1_left, r1_len_frames, r1_angle, r1_elapsed;
 void r01_enter(u8 *s)
 {
     S1 *st = (S1 *)s;
-    if (!st->init) {
+    if (st->init != 2) {
         memset(st, 0, sizeof(*st));
         st->init = 1;
         st->nseg = 1;
@@ -233,7 +233,7 @@ static Sample *R2S[3];
 void r02_enter(u8 *s)
 {
     S2 *st = (S2 *)s;
-    if (!st->init) { memset(st, 0, sizeof(*st)); st->init = 1; }
+    if (st->init != 2) { memset(st, 0, sizeof(*st)); st->init = 1; }
     R2S[0] = &S_birds; R2S[1] = &S_gate; R2S[2] = &S_rain;
     gfx_load(BOT, &img_bot_02);
     r2_rec = -1; r2_play = -1;
@@ -334,15 +334,17 @@ void r02_play(u8 *s, int t)
 void r02_leave(void) { if (mic_busy()) soundMicOff(); }
 
 // =================================================================== 3 PATCH
-typedef struct { u8 init; u8 knob[5]; u8 adsr[4]; u8 steps[8]; u8 cab[4][2]; u8 sweep; } S3;
+typedef struct { u8 init; u8 knob[5]; u8 adsr[4]; u8 steps[8]; u8 cab[6][2]; u8 sweep; } S3;
 enum { K_TUNE, K_WAVE, K_CUT, K_RES, K_VCA };
-static const int JX[8] = { 24, 52, 84, 112, 144, 172, 204, 232 };
+static const int JX[10] = { 24, 52, 84, 112, 144, 172, 204, 232, 16, 36 };
+static const int JY[10] = { 108, 108, 108, 108, 108, 108, 108, 108, 166, 166 };
+#define R3_OUT(j) ((j) == 1 || (j) == 3 || (j) == 5 || (j) == 8 || (j) == 9)
 static int r3_pending = -1, r3_step, r3_lastcut, r3_v1 = -1, r3_v2 = -1;
 static Clock r3_clk;
 
 static bool r3_has(S3 *st, int a, int b)
 {
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 6; i++)
         if ((st->cab[i][0] == a && st->cab[i][1] == b) || (st->cab[i][0] == b && st->cab[i][1] == a)) return true;
     return false;
 }
@@ -350,9 +352,9 @@ static bool r3_has(S3 *st, int a, int b)
 void r03_enter(u8 *s)
 {
     S3 *st = (S3 *)s;
-    if (!st->init) {
+    if (st->init != 2) {
         memset(st, 0, sizeof(*st));
-        st->init = 1;
+        st->init = 2;
         st->knob[K_TUNE] = 7; st->knob[K_WAVE] = 0; st->knob[K_CUT] = 6; st->knob[K_RES] = 3; st->knob[K_VCA] = 12;
         st->adsr[0] = 1; st->adsr[1] = 6; st->adsr[2] = 8; st->adsr[3] = 5;
         static const u8 def[8] = { 0, 3, 5, 3, 7, 5, 3, 2 };
@@ -371,10 +373,11 @@ static void r3_tick(S3 *st, bool sound)
     if (!clock_tick(&r3_clk) || (r3_clk.step & 1)) return;
     r3_step = (r3_clk.step / 2) & 7;
     bool chain = r3_has(st, 1, 2) && r3_has(st, 3, 6);
-    bool env = r3_has(st, 5, 7);
+    bool cv = r3_has(st, 8, 0), gate = r3_has(st, 9, 4);
+    bool env = gate && r3_has(st, 5, 7);
     if (!chain || !sound) return;
     static const int waves[4] = { W_SAW, W_SQ, W_PULSE, W_TRI };
-    int note = 45 + (st->knob[K_TUNE] - 7) + SCALE_MINOR[st->steps[r3_step] % 16];
+    int note = 45 + (st->knob[K_TUNE] - 7) + (cv ? SCALE_MINOR[st->steps[r3_step] % 16] : 0);
     int vol = st->knob[K_VCA] * 8;
     int w = waves[st->knob[K_WAVE] / 4];
     int bright = st->knob[K_CUT] / 2;
@@ -426,23 +429,23 @@ void r03_frame(u8 *s, u8 *chk)
     r3_lastcut = st->knob[K_CUT];
     // jacks + cables
     gfx_rect(BOT, 8, 98, 240, 28, cream);
-    for (int i = 0; i < 8; i++) {
-        bool out = (i == 1 || i == 3 || i == 5);
-        gfx_disc(BOT, JX[i], 108, 5, brown);
-        gfx_disc(BOT, JX[i], 108, 2, out ? mus : cream);
-        if (i == r3_pending && (frame / 6) % 2) gfx_circle(BOT, JX[i], 108, 8, org);
-        if (tap_in(JX[i] - 9, 98, 18, 22)) {
+    gfx_rect(BOT, 6, 154, 40, 32, cream);
+    for (int i = 0; i < 10; i++) {
+        bool out = R3_OUT(i);
+        gfx_disc(BOT, JX[i], JY[i], 5, brown);
+        gfx_disc(BOT, JX[i], JY[i], 2, out ? mus : cream);
+        if (i == r3_pending && (frame / 6) % 2) gfx_circle(BOT, JX[i], JY[i], 8, org);
+        if (tap_in(JX[i] - 9, JY[i] - 10, 18, 22)) {
             if (r3_pending < 0) {
                 bool removed = false;
-                for (int c = 0; c < 4; c++)
+                for (int c = 0; c < 6; c++)
                     if (st->cab[c][0] == i || st->cab[c][1] == i) { st->cab[c][0] = st->cab[c][1] = 255; removed = true; }
                 if (!removed) r3_pending = i;
             } else if (r3_pending == i) r3_pending = -1;
             else {
                 int a = r3_pending, b = i;
-                bool ao = (a == 1 || a == 3 || a == 5), bo = (b == 1 || b == 3 || b == 5);
-                if (ao != bo) {
-                    for (int c = 0; c < 4; c++)
+                if (R3_OUT(a) != R3_OUT(b)) {
+                    for (int c = 0; c < 6; c++)
                         if (st->cab[c][0] == 255) { st->cab[c][0] = a; st->cab[c][1] = b; break; }
                     drum(D_RIM, 60, 64);
                 }
@@ -453,8 +456,13 @@ void r03_frame(u8 *s, u8 *chk)
     gfx_text(BOT, 12, 117, "CV", brown); gfx_text(BOT, 44, 117, "OUT", brown); gfx_text(BOT, 78, 117, "IN", brown);
     gfx_text(BOT, 104, 117, "OUT", brown); gfx_text(BOT, 136, 117, "GATE", brown); gfx_text(BOT, 164, 117, "OUT", brown);
     gfx_text(BOT, 198, 117, "IN", brown); gfx_text(BOT, 226, 117, "CV", brown);
-    for (int c = 0; c < 4; c++)
-        if (st->cab[c][0] != 255) gfx_curve(BOT, JX[st->cab[c][0]], 108, JX[st->cab[c][1]], 108, 16 + abs(st->cab[c][0] - st->cab[c][1]) * 2, c & 1 ? mus : org);
+    gfx_text(BOT, 10, 176, "CV", brown); gfx_text(BOT, 30, 176, "GT", brown);
+    for (int c = 0; c < 6; c++)
+        if (st->cab[c][0] != 255) {
+            int a = st->cab[c][0], b = st->cab[c][1];
+            if (JY[a] == JY[b]) gfx_curve(BOT, JX[a], JY[a], JX[b], JY[b], 16 + abs(a - b) * 2, c & 1 ? mus : org);
+            else gfx_curve(BOT, JX[a], JY[a], JX[b], JY[b], 10, c & 1 ? mus : org);
+        }
     // sequencer
     for (int i = 0; i < 8; i++) {
         int x = 56 + i * 26;
@@ -466,10 +474,11 @@ void r03_frame(u8 *s, u8 *chk)
         gfx_rect(BOT, x - 1, 139, 4, 4, i == r3_step ? org : brown);
     }
     if (chain) chk[0] = 1;
-    if (r3_has(st, 5, 7)) chk[1] = 1;
+    if (r3_has(st, 8, 0) && r3_has(st, 9, 4) && r3_has(st, 5, 7)) chk[1] = 1;
     if (st->sweep >= 6 && chain) chk[2] = 1;
     gfx_restore_rect(BOT, 120, 0, 136, 20);
-    gfx_text(BOT, 140, 7, chain ? "SIGNAL FLOWING" : "NO SIGNAL: PATCH IT", chain ? cream : org);
+    const char *stt = !chain ? "NO SIGNAL: PATCH IT" : !r3_has(st, 8, 0) ? "DRONE: PATCH SEQ CV" : !r3_has(st, 9, 4) ? "PATCH SEQ GATE" : "SIGNAL FLOWING";
+    gfx_text(BOT, 248 - gfx_text_w(stt), 7, stt, chain ? cream : org);
 }
 
 void r03_play(u8 *s, int t)
@@ -490,7 +499,7 @@ static const s8 VOX[16] = { 69, 0, 0, 0, 72, 0, 0, 71, 0, 0, 0, 0, 67, 0, 0, 0 }
 void r04_enter(u8 *s)
 {
     S4 *st = (S4 *)s;
-    if (!st->init) {
+    if (st->init != 2) {
         memset(st, 0, sizeof(*st));
         st->init = 1;
         for (int i = 0; i < 4; i++) { st->fader[i] = 11; st->echo[i] = 2; st->rev[i] = 3; }

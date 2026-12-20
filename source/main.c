@@ -156,7 +156,9 @@ void top_box_text(int r, const char *txt)
     u8 a, b;
     box_cols(r, &a, &b);
     gfx_restore_rect(TOP, 10, 146, 236, 36);
-    gfx_wrap(TOP, 16, 150, 224, txt, a, 10);
+    int n = gfx_wrap_count(224, txt);
+    if (n <= 3) gfx_wrap(TOP, 16, 150, 224, txt, a, 10);
+    else gfx_wrap(TOP, 16, 148, 224, txt, a, n == 4 ? 8 : 7);
 }
 
 void top_checks(int r, const u8 *chk, const char *hint)
@@ -479,6 +481,9 @@ int main(void)
 #ifdef DEVSTATE
     save.magic = 0x41524348; strcpy(save.name, "DAN");
     save.done = save.recorded = save.zines = (1 << 13) - 1;
+#ifdef DEVR
+    room = DEVR;
+#endif
     go(DEVSTATE);
 #endif
 #ifdef DEVROOM
