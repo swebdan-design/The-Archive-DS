@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" width="256" height="192" shape-rendering="crispEdges">
+<rect width="128" height="96" fill="#e8e6e3"/>
+<polygon points="0,0 40,0 0,40" fill="#a8a6a3"/>
+<polygon points="128,0 88,0 128,40" fill="#a8a6a3"/>
+<rect x="0" y="6" width="128" height="2" fill="#5c5a58"/>
+<rect x="56" y="10" width="16" height="16" fill="#1f1e1d"/>
+<rect x="58" y="12" width="12" height="12" fill="#ffffff"/>
+<rect x="63" y="12" width="2" height="12" fill="#1f1e1d"/>
+<rect x="58" y="17" width="12" height="2" fill="#1f1e1d"/>
+<rect x="0" y="62" width="128" height="34" fill="#a8a6a3"/>
+<rect x="0" y="70" width="128" height="1" fill="#5c5a58"/>
+<rect x="0" y="80" width="128" height="1" fill="#5c5a58"/>
+<polygon points="58,26 70,26 82,62 46,62" fill="#ffffff" opacity="0.45"/>
+<rect x="56" y="45" width="5" height="5" fill="#1f1e1d"/>
+<rect x="57" y="46" width="3" height="3" fill="#e8e6e3"/>
+<rect x="63" y="42" width="7" height="8" fill="#1f1e1d"/>
+<rect x="64" y="43" width="5" height="2" fill="#e8e6e3"/>
+<rect x="71" y="43" width="5" height="8" fill="#a8a6a3" stroke="#1f1e1d" stroke-width="0.5"/>
+<rect x="72" y="44" width="3" height="3" fill="#5c5a58"/>
+<rect x="52" y="49" width="26" height="15" fill="#5c5a58"/>
+<rect x="52" y="49" width="26" height="2" fill="#1f1e1d"/>
+<polygon points="52,49 46,45 52,45" fill="#5c5a58"/>
+<polygon points="78,49 84,45 78,45" fill="#5c5a58"/>
+<rect x="58" y="55" width="14" height="4" fill="#a8a6a3"/>
+
+<rect x="4" y="72" width="120" height="20" fill="#e8e6e3" stroke="#1f1e1d" stroke-width="1"/>
+
+
+</svg>

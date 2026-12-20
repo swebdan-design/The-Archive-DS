@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" width="256" height="192" shape-rendering="crispEdges">
+<rect width="128" height="96" fill="#efe6d2"/>
+<rect width="128" height="10" fill="#121212"/>
+<text x="4" y="7" font-family="Silkscreen" font-size="4" fill="#6fe08a">DRUM MACHINE</text>
+<rect x="6" y="14" width="40" height="18" fill="#121212"/>
+<text x="10" y="26" font-family="Silkscreen" font-size="6" fill="#6fe08a">BPM 120</text>
+<g font-family="Silkscreen" font-size="3.5">
+<rect x="52" y="16" width="13" height="7" fill="#f08a2c"/><text x="54" y="21" fill="#121212">BD</text>
+<rect x="67" y="16" width="13" height="7" fill="#121212"/><text x="69" y="21" fill="#efe6d2">SD</text>
+<rect x="82" y="16" width="13" height="7" fill="#121212"/><text x="84" y="21" fill="#efe6d2">CH</text>
+<rect x="97" y="16" width="13" height="7" fill="#121212"/><text x="99" y="21" fill="#efe6d2">OH</text>
+<rect x="112" y="16" width="12" height="7" fill="#121212"/><text x="113.5" y="21" fill="#efe6d2">CP</text>
+</g>
+<text x="52" y="30" font-family="Silkscreen" font-size="3.5" fill="#121212">INSTRUMENT</text>
+<g fill="#121212">
+<rect x="5" y="38" width="6" height="10"/><rect x="12.4" y="38" width="6" height="10"/><rect x="19.8" y="38" width="6" height="10"/><rect x="27.2" y="38" width="6" height="10"/>
+<rect x="34.6" y="38" width="6" height="10"/><rect x="42" y="38" width="6" height="10"/><rect x="49.4" y="38" width="6" height="10"/><rect x="56.8" y="38" width="6" height="10"/>
+<rect x="64.2" y="38" width="6" height="10"/><rect x="71.6" y="38" width="6" height="10"/><rect x="79" y="38" width="6" height="10"/><rect x="86.4" y="38" width="6" height="10"/>
+<rect x="93.8" y="38" width="6" height="10"/><rect x="101.2" y="38" width="6" height="10"/><rect x="108.6" y="38" width="6" height="10"/><rect x="116" y="38" width="6" height="10"/>
+</g>
+<g fill="#f08a2c"><rect x="5" y="38" width="6" height="10"/><rect x="34.6" y="38" width="6" height="10"/><rect x="64.2" y="38" width="6" height="10"/><rect x="79" y="38" width="6" height="10"/><rect x="93.8" y="38" width="6" height="10"/></g>
+<g fill="#121212" opacity="0.5"><rect x="5" y="50" width="28" height="1"/><rect x="34.6" y="50" width="28" height="1"/><rect x="64.2" y="50" width="28" height="1"/><rect x="93.8" y="50" width="28" height="1"/></g>
+<rect x="6" y="56" width="116" height="36" fill="#121212"/>
+<text x="10" y="62" font-family="Silkscreen" font-size="3.5" fill="#6fe08a">3-VOICE CHIP</text>
+<g font-family="Silkscreen" font-size="4" fill="#6fe08a"><text x="10" y="71">V1</text><text x="10" y="80">V2</text><text x="10" y="89">V3</text></g>
+<polyline points="24,70 24,66 32,66 32,70 40,70 40,66 48,66 48,70 56,70 56,66 64,66 64,70 72,70 72,66 80,66 80,70 88,70 88,66 96,66 96,70 104,70 104,66 112,66 112,70" fill="none" stroke="#6fe08a" stroke-width="0.8"/>
+<polyline points="24,79 34,75 34,79 44,75 44,79 54,75 54,79 64,75 64,79 74,75 74,79 84,75 84,79 94,75 94,79 104,75 104,79 114,75 114,79" fill="none" stroke="#f08a2c" stroke-width="0.8"/>
+<polyline points="24,88 30,84 36,88 42,84 48,88 54,84 60,88 66,84 72,88 78,84 84,88 90,84 96,88 102,84 108,88 114,84" fill="none" stroke="#efe6d2" stroke-width="0.8"/>
+</svg>

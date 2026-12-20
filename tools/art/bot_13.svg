@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" width="256" height="192" shape-rendering="crispEdges">
+<rect width="128" height="96" fill="#f3e9d2"/>
+<rect x="12" y="10" width="86" height="58" fill="#e0a04b" stroke="#1d1a17" stroke-width="2"/>
+<rect x="20" y="18" width="42" height="30" fill="#1d1a17"/>
+<circle cx="41" cy="33" r="12" fill="none" stroke="#e0a04b" stroke-width="1"/>
+<circle cx="41" cy="33" r="7" fill="none" stroke="#f3e9d2" stroke-width="1"/>
+<circle cx="41" cy="33" r="3" fill="none" stroke="#e0a04b" stroke-width="1"/>
+<rect x="51" y="25" width="3" height="3" fill="#f3e9d2"/><rect x="34" y="38" width="3" height="3" fill="#e0a04b"/>
+<circle cx="74" cy="24" r="5" fill="#1d1a17"/><rect x="73" y="19" width="2" height="4" fill="#f3e9d2"/>
+<circle cx="88" cy="24" r="5" fill="#1d1a17"/><rect x="88" y="20" width="4" height="2" fill="#f3e9d2"/>
+<rect x="68" y="36" width="10" height="10" fill="#7a3e2a" stroke="#1d1a17" stroke-width="1"/>
+<rect x="82" y="36" width="10" height="10" fill="#7a3e2a" stroke="#1d1a17" stroke-width="1"/>
+<rect x="98" y="36" width="14" height="4" fill="#1d1a17"/>
+<rect x="110" y="36" width="4" height="16" fill="#1d1a17"/>
+<rect x="108" y="50" width="8" height="8" fill="#f3e9d2" stroke="#1d1a17" stroke-width="1"/>
+<rect x="20" y="54" width="70" height="10" fill="#f3e9d2" stroke="#1d1a17" stroke-width="1"/>
+<text x="25" y="61" font-family="Silkscreen" font-size="5" fill="#1d1a17">SYNTH CENTRIC</text>
+<rect x="72" y="12" width="1" height="6" fill="#7a3e2a"/><rect x="94" y="62" width="2" height="1" fill="#7a3e2a"/>
+<text x="12" y="82" font-family="Silkscreen" font-size="6" fill="#7a3e2a">...GRANDAD?</text>
+<text x="12" y="91" font-family="Silkscreen" font-size="4" fill="#1d1a17">PROTOTYPE · UNFINISHED</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" width="256" height="192" shape-rendering="crispEdges">
+<rect width="128" height="96" fill="#2a2440"/>
+<rect width="128" height="10" fill="#c6b4e0"/>
+<text x="4" y="7" font-family="Silkscreen" font-size="4" fill="#2a2440">NEVER THE SAME TWICE</text>
+<g class="ring r1"><circle cx="42" cy="52" r="30" fill="none" stroke="#8d93c9" stroke-width="1"/><rect x="40" y="20" width="4" height="4" fill="#f6d7c3"/></g>
+<g class="ring r2"><circle cx="42" cy="52" r="20" fill="none" stroke="#c6b4e0" stroke-width="1"/><rect x="60" y="50" width="4" height="4" fill="#f6d7c3"/></g>
+<g class="ring r3"><circle cx="42" cy="52" r="10" fill="none" stroke="#f6d7c3" stroke-width="1"/><rect x="40" y="60" width="4" height="4" fill="#c6b4e0"/></g>
+<rect x="40" y="50" width="4" height="4" fill="#f6d7c3"/>
+<g font-family="Silkscreen" font-size="4" fill="#c6b4e0">
+<text x="84" y="22">CHANCE</text>
+<text x="84" y="40">DRIFT</text>
+<text x="84" y="58">DENSITY</text>
+<text x="84" y="76">LOOPS</text>
+</g>
+<rect x="84" y="25" width="38" height="3" fill="#8d93c9"/><rect x="84" y="25" width="26" height="3" fill="#f6d7c3"/><rect x="109" y="23" width="3" height="7" fill="#c6b4e0"/>
+<rect x="84" y="43" width="38" height="3" fill="#8d93c9"/><rect x="84" y="43" width="12" height="3" fill="#f6d7c3"/><rect x="95" y="41" width="3" height="7" fill="#c6b4e0"/>
+<rect x="84" y="61" width="38" height="3" fill="#8d93c9"/><rect x="84" y="61" width="30" height="3" fill="#f6d7c3"/><rect x="113" y="59" width="3" height="7" fill="#c6b4e0"/>
+<text x="84" y="85" font-family="Silkscreen" font-size="4" fill="#f6d7c3">3 · 7 · 11</text>
+</svg>
